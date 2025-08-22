@@ -1,0 +1,1 @@
+docker-php-ext-install fileinfo && docker-php-ext-enable fileinfo
