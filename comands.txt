@@ -3,4 +3,48 @@ agregar este directorio  desde la raiz docker2   proyectos
 luego correr docker compose up -d    desde el cmd   
 
 
+ir a c:php/php.ini   y comentar    ;extension=pdo_firebird  
 
+descomentarear    extension=pdo_mysql    
+
+
+al tener todo eso listo tenemos que hacer    abrir visual estudio code  en el directorio proyectos y ejecutar      
+
+composer create-project laravel/laravel alerta_de_control_materia_prima-laravel
+
+
+
+luego en el .env  agregamos la conexion para mysql   
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=studio_dev
+DB_USERNAME=studio
+DB_PASSWORD=secret
+
+  
+
+  y cambiamos   en .env  SESSION_DRIVER=database   por     SESSION_DRIVER=file
+
+
+luego corremos   
+php artisan config:clear
+php artisan cache:clear
+
+
+luego lo ponemos en linea   y desde otra terminal en visual creamos el user  desde laravel lo podemos hacer asi 
+
+php artisan tinker
+
+$user = new \App\Models\User();
+$user->name = 'Nombre Completo';
+$user->email = 'correo@example.com';
+$user->password = bcrypt('contraseña_segura'); // nunca guardar contraseña en texto plano
+$user->save();
+
+
+verificamos si se creoo  \App\Models\User::all();
+   
+
+   ahora corremos  php artisan serve 
