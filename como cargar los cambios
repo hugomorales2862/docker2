@@ -1,0 +1,19 @@
+composer install
+npm install
+npm run dev
+
+luego subir el archivo .env en la raiz     
+
+
+php artisan key:generate
+
+
+subir el sql de la base de datos 
+
+ahora migramos toda la db  
+php artisan migrate --seed
+-- ojo no he probado hacer el seed
+
+ahora levantamos el servicio 
+php artisan serve 
+
