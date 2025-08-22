@@ -1,1 +1,6 @@
-docker-php-ext-install fileinfo && docker-php-ext-enable fileinfo
+agregar este directorio  desde la raiz docker2   proyectos
+
+luego correr docker compose up -d    desde el cmd   
+
+
+
